@@ -13,7 +13,9 @@ export function Cover({ movie, className = '' }: { movie: Movie; className?: str
   return (
     <div style={style} aria-hidden="true"
       className={`cover flex aspect-[2/3] w-full flex-col justify-between rounded-md p-3 ${className}`}>
-      <span className="font-display text-sm font-bold text-paper/80">{year(movie)}</span>
+      <span className="flex justify-between font-display text-sm font-bold text-paper/80">
+        {year(movie)}{movie.kind === 'series' && <span className="rounded-sm bg-paper px-1.5 text-ink">Serie</span>}
+      </span>
       <span className="cover-title text-[clamp(1.25rem,2.4vw,1.75rem)] text-paper">{movie.title}</span>
     </div>
   );

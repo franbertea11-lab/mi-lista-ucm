@@ -1,6 +1,7 @@
 export type Movie = {
   id: number;
   title: string;
+  kind: 'movie' | 'series';
   releaseDate: string;
   phase: number | null;
   chronoOrder: number | null;
@@ -12,7 +13,7 @@ export type Movie = {
   review: string | null;
 };
 export type RatingInput = Pick<Movie, 'rating' | 'watched' | 'watchedOn' | 'review'>;
-export type MovieInput = { title: string; releaseDate: string; posterUrl: string | null };
+export type MovieInput = { title: string; kind: Movie['kind']; releaseDate: string; posterUrl: string | null };
 
 async function request<T>(path: string, method = 'GET', body?: unknown): Promise<T> {
   const res = await fetch(`/api${path}`, {
@@ -39,4 +40,5 @@ export const PHASE_COLORS: Record<number, string> = {
   4: 'var(--c-green)', 5: 'var(--c-violet)', 6: 'var(--c-orange)',
 };
 export const movieColor = (m: Movie) => (m.phase ? PHASE_COLORS[m.phase] : 'var(--c-muted)');
+export const kindLabel = (m: Movie) => (m.kind === 'series' ? 'Serie' : 'Película');
 export const year = (m: Movie) => m.releaseDate.slice(0, 4);

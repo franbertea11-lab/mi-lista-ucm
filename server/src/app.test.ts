@@ -12,9 +12,10 @@ const json = (method: string, body: unknown) => ({
   method, headers: { 'content-type': 'application/json' }, body: JSON.stringify(body),
 });
 
-test('trae las películas del UCM cargadas', () => withServer(async (url) => {
+test('trae las películas y series del UCM cargadas', () => withServer(async (url) => {
   const movies = await (await fetch(`${url}/movies`)).json();
-  assert.equal(movies.length, 39);
+  assert.equal(movies.length, 57);
+  assert.equal(movies.filter((m: { kind: string }) => m.kind === 'series').length, 18);
   assert.equal(movies[0].title, 'Iron Man');
 }));
 
@@ -28,12 +29,12 @@ test('valora, agrega, rechaza duplicados y protege las del UCM', () => withServe
   r = await fetch(`${url}/movies/1/rating`, json('PUT', { rating: 6, watched: true, watchedOn: null, review: null }));
   assert.equal(r.status, 400);
 
-  r = await fetch(`${url}/movies`, json('POST', { title: 'Logan', releaseDate: '2017-03-03' }));
+  r = await fetch(`${url}/movies`, json('POST', { title: 'Logan', kind: 'movie', releaseDate: '2017-03-03' }));
   assert.equal(r.status, 201);
   const logan = await r.json();
   assert.equal(logan.source, 'custom');
 
-  r = await fetch(`${url}/movies`, json('POST', { title: 'logan', releaseDate: '2017-03-03' }));
+  r = await fetch(`${url}/movies`, json('POST', { title: 'logan', kind: 'movie', releaseDate: '2017-03-03' }));
   assert.equal(r.status, 409);
 
   assert.equal((await fetch(`${url}/movies/1`, { method: 'DELETE' })).status, 403);

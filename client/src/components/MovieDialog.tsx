@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { year, type Movie, type RatingInput } from '../api.ts';
+import { kindLabel, year, type Movie, type RatingInput } from '../api.ts';
 import { Cover } from './Cover.tsx';
 import { Modal, field, primaryBtn, quietBtn } from './Modal.tsx';
 import { StarsInput } from './Stars.tsx';
@@ -26,7 +26,7 @@ export function MovieDialog({ movie, onRate, onEdit, onDelete, onClose }: Props)
   };
   const save = () => run(() => onRate({ rating, watched: watched || rating !== null, watchedOn: watchedOn || null, review: review || null }));
 
-  const subtitle = movie.phase ? `Fase ${movie.phase}, ${year(movie)}` : `Agregada por ti, ${year(movie)}`;
+  const subtitle = `${kindLabel(movie)}, ${movie.phase ? `fase ${movie.phase}` : 'agregada por ti'}, ${year(movie)}`;
 
   return (
     <Modal title={movie.title} onClose={onClose}>
@@ -59,7 +59,7 @@ export function MovieDialog({ movie, onRate, onEdit, onDelete, onClose }: Props)
             <button className={quietBtn} onClick={onEdit}>{movie.source === 'mcu' ? 'Cambiar póster' : 'Editar datos'}</button>
             {movie.source === 'custom' && (confirmDelete
               ? <button className={`${quietBtn} border-[var(--c-magenta)] text-[var(--c-magenta)]`} onClick={() => run(onDelete)}>Sí, borrarla</button>
-              : <button className={`${quietBtn} text-muted`} onClick={() => setConfirmDelete(true)}>Borrar película</button>)}
+              : <button className={`${quietBtn} text-muted`} onClick={() => setConfirmDelete(true)}>Borrar de mi lista</button>)}
           </div>
         </div>
       </div>

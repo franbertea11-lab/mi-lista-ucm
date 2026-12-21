@@ -8,6 +8,7 @@ const optionalUrl = z.url('El póster debe ser un enlace válido').nullish().or(
 
 const movieInput = z.object({
   title: z.string().trim().min(1, 'El título es obligatorio').max(200),
+  kind: z.enum(['movie', 'series'], 'Elige si es película o serie'),
   releaseDate: date,
   posterUrl: optionalUrl,
 });
@@ -28,7 +29,7 @@ export function createApp(db: DatabaseSync) {
 
   const find = (id: string) => {
     const row = db.prepare('SELECT * FROM movies WHERE id = ?').get(Number(id));
-    if (!row) throw new HttpError(404, 'No existe esa película');
+    if (!row) throw new HttpError(404, 'No existe ese título');
     return toMovie(row);
   };
 
@@ -43,20 +44,21 @@ export function createApp(db: DatabaseSync) {
     const dupe = db.prepare('SELECT 1 FROM movies WHERE lower(title) = lower(?)').get(m.title);
     if (dupe) throw new HttpError(409, `«${m.title}» ya está en tu lista`);
     const { lastInsertRowid } = db
-      .prepare(`INSERT INTO movies (title, release_date, poster_url, source) VALUES (?, ?, ?, 'custom')`)
-      .run(m.title, m.releaseDate, m.posterUrl ?? null);
+      .prepare(`INSERT INTO movies (title, kind, release_date, poster_url, source) VALUES (?, ?, ?, ?, 'custom')`)
+      .run(m.title, m.kind, m.releaseDate, m.posterUrl ?? null);
     res.status(201).json(find(String(lastInsertRowid)));
   });
 
   app.patch('/api/movies/:id', (req, res) => {
     const movie = find(req.params.id);
-    // En las del UCM solo se puede cambiar el póster.
+    // En los títulos del UCM solo se puede cambiar el póster.
     const schema = movie.source === 'mcu' ? movieInput.pick({ posterUrl: true }) : movieInput.partial();
     const m = schema.parse(req.body) as Partial<z.infer<typeof movieInput>>;
     db.prepare(
-      `UPDATE movies SET title = ?, release_date = ?, poster_url = ? WHERE id = ?`,
+      `UPDATE movies SET title = ?, kind = ?, release_date = ?, poster_url = ? WHERE id = ?`,
     ).run(
       m.title ?? movie.title,
+      m.kind ?? movie.kind,
       m.releaseDate ?? movie.releaseDate,
       m.posterUrl === undefined ? movie.posterUrl : m.posterUrl,
       movie.id,
@@ -79,7 +81,7 @@ export function createApp(db: DatabaseSync) {
 
   app.delete('/api/movies/:id', (req, res) => {
     const movie = find(req.params.id);
-    if (movie.source === 'mcu') throw new HttpError(403, 'Las películas del UCM no se pueden borrar');
+    if (movie.source === 'mcu') throw new HttpError(403, 'Los títulos del UCM no se pueden borrar');
     db.prepare('DELETE FROM movies WHERE id = ?').run(movie.id);
     res.status(204).end();
   });
