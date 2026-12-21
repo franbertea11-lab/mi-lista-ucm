@@ -8,50 +8,39 @@ App personal para valorar las películas y series del Universo Cinematográfico 
 - Filtra por tipo, fase o lo que te falta ver, y ordena por estreno, orden cronológico o tu nota.
 - Mira tu ranking personal y tus estadísticas por tipo y por fase.
 
-## Requisitos
+## Instalarla en el celular
 
-[Node.js](https://nodejs.org) 22.13 o más nuevo.
+Abre la dirección donde está publicada la app y:
 
-## Instalar
+- **Android (Chrome):** menú ⋮ → *Agregar a la pantalla principal* o *Instalar app*.
+- **iPhone (Safari):** botón Compartir → *Agregar a inicio*.
 
-```bash
-git clone https://github.com/franbertea11-lab/mi-lista-ucm
-```
+Queda con su ícono y funciona sin conexión.
 
-```bash
-cd mi-lista-ucm
-```
+## Tus datos
+
+Tus notas se guardan solo en el dispositivo donde usas la app; no se suben a ningún lado. Usa **Descargar copia** (al final de la página) de vez en cuando para tener una copia de seguridad, y **Importar copia** para recuperarlas o pasarlas a otro dispositivo. Si borras los datos del navegador sin tener una copia, se pierden.
+
+## Para desarrollar
+
+Requiere [Node.js](https://nodejs.org) 22.13 o más nuevo.
 
 ```bash
 npm install
 ```
 
-## Usar
-
 ```bash
 npm run dev
 ```
 
-Abre en el navegador la dirección que aparece en la terminal (normalmente http://localhost:5173).
-
-Para usarla sin el modo de desarrollo, prepárala una vez y luego arráncala; queda en http://localhost:3001:
+Para generar la versión publicable (queda en `client/dist`, lista para cualquier hosting estático):
 
 ```bash
 npm run build
 ```
 
-```bash
-npm start
-```
-
-## Tus datos
-
-Tus notas se guardan en `server/data/marvel.db`, solo en tu computadora: ese archivo no se sube a GitHub. Para hacer una copia de seguridad, copia ese archivo con la app cerrada.
-
-Cuando se actualiza la lista de títulos del UCM, la app la aplica sola al arrancar, sin tocar tus notas.
-
-## Pruebas
+Para probar la capa de datos:
 
 ```bash
-npm test -w server
+npm test
 ```

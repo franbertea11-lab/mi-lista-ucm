@@ -1,11 +1,13 @@
 {
-  "name": "marvel-tracker",
+  "name": "mi-lista-ucm",
   "private": true,
-  "workspaces": ["server", "client"],
+  "workspaces": [
+    "client"
+  ],
   "scripts": {
-    "dev": "concurrently -n api,web -c cyan,magenta \"npm run dev -w server\" \"npm run dev -w client\"",
+    "dev": "npm run dev -w client",
     "build": "npm run build -w client",
-    "start": "npm run start -w server"
-  },
-  "devDependencies": { "concurrently": "^9.1.0" }
+    "preview": "npm run preview -w client",
+    "test": "npm test -w client"
+  }
 }

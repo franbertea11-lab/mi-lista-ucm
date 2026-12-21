@@ -73,7 +73,7 @@ export default function App() {
 
       {loadError && (
         <p role="alert" className="text-[var(--c-magenta)]">
-          {loadError}. Revisa que el servidor esté encendido y <button className="underline" onClick={() => { setLoadError(''); load(); }}>vuelve a intentarlo</button>.
+          {loadError}. <button className="underline" onClick={() => { setLoadError(''); load(); }}>Volver a intentarlo</button>
         </p>
       )}
       {!movies && !loadError && <p className="text-muted">Cargando tu lista…</p>}
@@ -133,6 +133,8 @@ export default function App() {
 
       {movies && view === 'ranking' && <Ranking movies={movies} onOpen={setOpenId} />}
       {movies && view === 'estadisticas' && <Stats movies={movies} />}
+
+      {movies && <Backup onImported={setMovies} />}
 
       {open && !form && (
         <MovieDialog key={open.id} movie={open} onClose={() => setOpenId(null)}
@@ -220,5 +222,36 @@ function Stats({ movies }: { movies: Movie[] }) {
         </table>
       </section>
     </div>
+  );
+}
+
+function Backup({ onImported }: { onImported: (ms: Movie[]) => void }) {
+  const [message, setMessage] = useState('');
+  const download = () => {
+    const url = URL.createObjectURL(new Blob([api.exportData()], { type: 'application/json' }));
+    const a = Object.assign(document.createElement('a'), { href: url, download: `mi-lista-ucm-${new Date().toISOString().slice(0, 10)}.json` });
+    a.click();
+    URL.revokeObjectURL(url);
+    setMessage('Copia descargada. Guárdala donde no se pierda.');
+  };
+  const restore = async (file: File | undefined) => {
+    if (!file) return;
+    if (!confirm('Importar reemplaza las notas de este dispositivo por las de la copia. ¿Seguir?')) return;
+    try { onImported(await api.importData(await file.text())); setMessage('Notas importadas.'); }
+    catch (e) { setMessage((e as Error).message); }
+  };
+  return (
+    <footer className="mt-16 border-t border-line pt-6 text-sm text-muted">
+      <p className="max-w-prose">Tus notas se guardan solo en este dispositivo. Descarga una copia de seguridad de vez en cuando, o úsala para pasar tus notas a otro teléfono o computadora.</p>
+      <div className="mt-3 flex flex-wrap items-center gap-3">
+        <button onClick={download} className="rounded-md border border-line px-3 py-1.5 text-paper hover:bg-panel">Descargar copia</button>
+        <label className="cursor-pointer rounded-md border border-line px-3 py-1.5 text-paper hover:bg-panel focus-within:outline focus-within:outline-3 focus-within:outline-[var(--c-cyan)]">
+          Importar copia
+          <input type="file" accept="application/json,.json" className="sr-only"
+            onChange={(e) => { restore(e.target.files?.[0]); e.target.value = ''; }} />
+        </label>
+        {message && <span role="status">{message}</span>}
+      </div>
+    </footer>
   );
 }
