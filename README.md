@@ -10,7 +10,7 @@ App personal para valorar las películas y series del Universo Cinematográfico 
 
 ## Instalarla en el celular
 
-Abre la dirección donde está publicada la app y:
+La app está publicada en https://franbertea11-lab.github.io/mi-lista-ucm/ y se actualiza sola cada vez que se sube un cambio a `main`. Ábrela en el celular y:
 
 - **Android (Chrome):** menú ⋮ → *Agregar a la pantalla principal* o *Instalar app*.
 - **iPhone (Safari):** botón Compartir → *Agregar a inicio*.
