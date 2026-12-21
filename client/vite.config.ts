@@ -28,7 +28,19 @@ export default defineConfig({
           { src: 'icon-maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
         ],
       },
-      workbox: { globPatterns: ['**/*.{js,css,html,svg,png,woff2}'] },
+      workbox: {
+        globPatterns: ['**/*.{js,css,html,svg,png,woff2}'],
+        // Los pósters vienen de Wikipedia: se guardan en el celular la primera vez que se ven.
+        runtimeCaching: [{
+          urlPattern: ({ url }) => url.hostname === 'upload.wikimedia.org',
+          handler: 'CacheFirst',
+          options: {
+            cacheName: 'posters',
+            expiration: { maxEntries: 200, maxAgeSeconds: 60 * 60 * 24 * 365 },
+            cacheableResponse: { statuses: [0, 200] },
+          },
+        }],
+      },
     }),
   ],
 });

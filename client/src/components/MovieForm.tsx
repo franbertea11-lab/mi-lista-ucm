@@ -40,7 +40,7 @@ export function MovieForm({ movie, onSave, onClose }: Props) {
             <input className={field} type="date" value={releaseDate} onChange={(e) => setReleaseDate(e.target.value)} required />
           </label>
         </>}
-        <label className="grid gap-1">Enlace al póster <span className="text-sm text-muted">Opcional. Si lo dejas vacío, se crea una portada con el título.</span>
+        <label className="grid gap-1">Enlace al póster <span className="text-sm text-muted">{posterOnly ? 'Si lo dejas vacío, se usa el póster original.' : 'Opcional. Si lo dejas vacío, se crea una portada con el título.'}</span>
           <input className={field} type="url" value={posterUrl} onChange={(e) => setPosterUrl(e.target.value)} placeholder="https://…" />
         </label>
         {error && <p role="alert" className="text-[var(--c-magenta)]">{error}</p>}

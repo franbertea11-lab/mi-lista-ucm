@@ -6,7 +6,7 @@ export function Cover({ movie, className = '' }: { movie: Movie; className?: str
   const style = { '--tone': movieColor(movie) } as CSSProperties;
   if (movie.posterUrl && !broken) {
     return (
-      <img src={movie.posterUrl} alt="" onError={() => setBroken(true)}
+      <img src={movie.posterUrl} alt="" loading="lazy" referrerPolicy="no-referrer" onError={() => setBroken(true)}
         className={`aspect-[2/3] w-full rounded-md object-cover ${className}`} />
     );
   }

@@ -1,4 +1,5 @@
 import { MCU_TITLES } from './seed.ts';
+import { POSTERS } from './posters.ts';
 
 export type Movie = {
   id: number;
@@ -40,8 +41,14 @@ const blank: Personal = { rating: null, watched: false, watchedOn: null, review:
 const mcuMovies = (s: Saved): Movie[] =>
   MCU_TITLES.map(([title, kind, releaseDate, phase], i) => ({
     id: i + 1, title, kind, releaseDate, phase, chronoOrder: i + 1, source: 'mcu',
-    ...blank, ...s.mcu[title],
+    ...blank, posterUrl: POSTERS[title] ?? null, ...withoutEmptyPoster(s.mcu[title]),
   }));
+// Si no cambiaste el póster de un título del UCM, se usa el original.
+const withoutEmptyPoster = (p?: Personal): Partial<Personal> | undefined => {
+  if (!p || p.posterUrl) return p;
+  const { posterUrl: _, ...rest } = p;
+  return rest;
+};
 const all = (s: Saved) =>
   [...mcuMovies(s), ...s.custom].sort((a, b) => a.releaseDate.localeCompare(b.releaseDate));
 
