@@ -1,0 +1,41 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/bricolage-grotesque/wdth.css';
+@import '@fontsource/atkinson-hyperlegible/400.css';
+@import '@fontsource/atkinson-hyperlegible/700.css';
+
+@theme {
+  --font-display: 'Bricolage Grotesque Variable', system-ui, sans-serif;
+  --font-sans: 'Atkinson Hyperlegible', system-ui, sans-serif;
+  --color-ink: #1a1d3a;
+  --color-panel: #242850;
+  --color-line: #3a3f72;
+  --color-paper: #eef0fa;
+  --color-muted: #a3a8cc;
+  --color-star: #ffce3a;
+}
+:root {
+  --c-cyan: #35c6e8; --c-magenta: #e8407f; --c-yellow: #ffce3a;
+  --c-green: #8ae07a; --c-violet: #b48cff; --c-orange: #ff8a4c; --c-muted: #8a8fb8;
+  color-scheme: dark;
+}
+body { background: var(--color-ink); color: var(--color-paper); font-family: var(--font-sans); }
+:focus-visible { outline: 3px solid var(--c-cyan); outline-offset: 2px; border-radius: 4px; }
+
+/* Portada tipográfica: trama de puntos de imprenta en el color de la fase */
+.cover {
+  background-color: color-mix(in oklab, var(--tone) 22%, var(--color-ink));
+  background-image: radial-gradient(color-mix(in oklab, var(--tone) 70%, transparent) 1.2px, transparent 1.6px);
+  background-size: 7px 7px;
+}
+.cover-title {
+  font-family: var(--font-display);
+  font-variation-settings: 'wdth' 75;
+  font-weight: 800;
+  line-height: 0.92;
+  text-wrap: balance;
+  text-shadow: 2px 2px 0 color-mix(in oklab, var(--tone) 85%, black);
+}
+dialog::backdrop { background: rgb(10 12 30 / 0.75); }
+dialog[open] { animation: rise 180ms ease-out; }
+@keyframes rise { from { opacity: 0; transform: translateY(12px); } }
+@media (prefers-reduced-motion: reduce) { dialog[open] { animation: none; } }
